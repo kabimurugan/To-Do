@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import Form from "./components/FOrm"
+import Form from "./components/Form"
 import Table from "./components/Table"
 
 function App() {
