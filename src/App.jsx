@@ -1,86 +1,31 @@
-import { useState, useEffect } from "react"
-import Form from "./components/Form"
-import Table from "./components/Table"
+import { useState } from 'react'
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import Login from './pages/Login'
+import SignUp from './pages/SignUp'
+import Landing from './pages/Landing'
 
 function App() {
 
-  const initialFormData = {
-    name: "",
-    email: "",
-  }
-
-  const [formData, setFormData] = useState(initialFormData)
-
-  const [tableData, setTableData] = useState([])
-
-  const [editIndex, setEditIndex] = useState(null)
-
-  const handleFormDataChange = (key, value) => {
-
-
-    setFormData(
+  const [users, setUsers] = useState(
+    [
       {
-        ...formData,
-        [key]: value
+        uname: "kabilan",
+        upass: "123"
       }
-    )
-
-    console.log(formData)
-  }
-
-
-  const handleSubmitData = (e) => {
-    e.preventDefault();
-    // console.log("form submited", formData)
-
-    if (editIndex !== null) {
-      const updateData = [...tableData]
-      updateData[editIndex] = formData
-      setTableData(updateData)
-      // console.log([...tableData, formData])
-
-      setEditIndex(null)
-
-    }
-
-    else {
-      setTableData(
-        [...tableData, formData]
-      )
-
-    }
-
-    setFormData(initialFormData)
-
-    console.log([...tableData, formData])
-
-  }
-
-
-  const handleEdit = (index) => {
-
-    const clickedItem = tableData[index]
-    setFormData(clickedItem)
-    // console.log("clicked", index)
-    setEditIndex(index)
-  }
-
-
-  const handleDelete = (index) => {
-    tableData.splice(index, 1)
-    console.log(index)
-    setTableData([...tableData])
-
-    console.log([...tableData])
-
-  }
+    ]
+  )
 
 
   return (
-    <div className="<div className='min-h-screen bg-gray-100 p-4'>">
-      <Form handleFormDataChange={handleFormDataChange} handleSubmitData={handleSubmitData} formData={formData} editIndex={editIndex} />
-      <Table tableData={tableData} handleEdit={handleEdit} handleDelete={handleDelete} />
-    </div>
+    <>
+      <BrowserRouter>
+        <Routes>
+          <Route path='/' element={<Login users={users} setUsers={setUsers} />}></Route>
+          <Route path='/SignUp' element={<SignUp users={users} setUsers={setUsers} />}></Route>
+          <Route path='/Landing' element={<Landing />} ></Route>
+        </Routes>
+      </BrowserRouter>
+    </>
   )
 }
 
